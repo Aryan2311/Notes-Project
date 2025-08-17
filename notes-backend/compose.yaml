@@ -15,6 +15,7 @@ services:
     environment:
       - PORT=80
       - MONGO_URI=mongodb://${NOTES_DB_USERNAME}:${NOTES_DB_PASSWORD}@notes-db:27017/${NOTES_DB_NAME}
+      - NOTEBOOKS_API=${NOTEBOOKS_API}
     networks:
       - notes-network
       - backend-network

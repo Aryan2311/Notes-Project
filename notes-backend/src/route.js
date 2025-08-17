@@ -1,14 +1,34 @@
 import express from 'express';
 import Note from './model.js';
+import mongoose from 'mongoose';
+import axios from 'axios';
 const router = express.Router();
 
 router.post('/', async (req, res) => {
     try{
-    const { title, content} = req.body;
+    const { title, content, notebookId} = req.body;
+
+    let validatedNotebookId = null;
+    if(!notebookId){
+        console.log('No notebookId provided, setting to null');
+    }
+    else if(!mongoose.Types.ObjectId.isValid(notebookId)){
+        return res.status(400).json({ error: 'Invalid notebookId format' });
+    }
+    else{
+        try{
+            await axios.get(`${process.env.NOTEBOOKS_API}${notebookId}`)
+            validatedNotebookId = notebookId;
+        }
+        catch(err){
+            return res.status(400).json({ error: err.message });
+        }
+    }
+
     if (!title || !content) {
         return res.status(400).json({ error: 'Title and Content are required' });
     }
-    const newNote = new Note({title, content});
+    const newNote = new Note({title, content, validatedNotebookId});
     await newNote.save();
     res.status(201).json(newNote);
     }
