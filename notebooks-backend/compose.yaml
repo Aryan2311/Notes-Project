@@ -1,0 +1,17 @@
+services:
+  notebooks:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: notebooks-backend:latest
+    container_name: notebooks-backend
+    ports:
+      - "3000:80"
+    develop:
+      watch:
+        - action: sync
+          path : ./src
+          target : ./app/src
+    environment:
+      - PORT=80
+    command: npm run dev
