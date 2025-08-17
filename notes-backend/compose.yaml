@@ -1,0 +1,40 @@
+services:
+  notes:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: notes-backend:latest
+    container_name: notes-backend
+    ports:
+      - "3001:80"
+    develop:
+      watch:
+        - action: sync
+          path : ./src
+          target : ./app/src
+    environment:
+      - PORT=80
+      - MONGO_URI=mongodb://${NOTES_DB_USERNAME}:${NOTES_DB_PASSWORD}@notes-db:27017/${NOTES_DB_NAME}
+    networks:
+      - notes-network
+    depends_on:
+      - notes-db
+  notes-db:
+    image: mongodb/mongodb-community-server:7.0-ubuntu2204
+    container_name: notes-db
+    env_file:
+      - .env
+    volumes:
+      - type: volume
+        source: notes_db_data
+        target: /data/db
+      - type: bind
+        source: ./db-config/mongo-init.js
+        target: /docker-entrypoint-initdb.d/mongo-init.js
+    networks:
+      - notes-network
+
+networks:
+  notes-network:
+volumes:
+  notes_db_data:

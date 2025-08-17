@@ -1,12 +1,17 @@
 import express from 'express';
-
+import mongoose from 'mongoose';
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT;
 
 app.use(express.json());
 
+
+mongoose.connect(process.env.MONGO_URI)
+.then(() => console.log('MongoDB connected'))
+.catch(err => console.error('MongoDB connection error:', err));
+
 app.get('/', (req, res) => {
-  res.send('Welcome to the Notes Backend!');
+  res.send('Welcome to the Notes Backend from Docker!');
 });
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);

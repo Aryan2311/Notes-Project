@@ -24,8 +24,6 @@ services:
     container_name: notebooks-db
     env_file:
       - .env
-    ports:
-      - "27017:27017"
     volumes:
       - type: volume
         source: notebooks_db_data
