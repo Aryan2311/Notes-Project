@@ -17,6 +17,7 @@ services:
       - MONGO_URI=mongodb://${NOTES_DB_USERNAME}:${NOTES_DB_PASSWORD}@notes-db:27017/${NOTES_DB_NAME}
     networks:
       - notes-network
+      - backend-network
     depends_on:
       - notes-db
   notes-db:

@@ -10,7 +10,7 @@ mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log('MongoDB connected'))
 .catch(err => console.error('MongoDB connection error:', err));
 
-app.get('/', (req, res) => {
+app.get('/api/notebooks/', (req, res) => {
   res.send('Welcome to the Notebooks Backend from Docker!');
 });
 app.listen(PORT, () => {

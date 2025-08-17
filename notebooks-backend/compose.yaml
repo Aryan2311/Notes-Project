@@ -17,6 +17,7 @@ services:
       - MONGO_URI=mongodb://${NOTEBOOKS_DB_USERNAME}:${NOTEBOOKS_DB_PASSWORD}@notebooks-db:27017/${NOTEBOOKS_DB_NAME}
     networks:
       - notebooks-network
+      - backend-network
     depends_on:
       - notebooks-db
   notebooks-db:
