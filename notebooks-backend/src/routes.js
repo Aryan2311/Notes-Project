@@ -27,11 +27,11 @@ router.get('/', async (req, res) => {
 router.get('/:id', async (req, res) => {
     try {
         const {id} = req.params;
-        const notebook = await Notebook.findById(id);
-        if (!notebook) {
+        const newnotebook = await Notebook.findById(id);
+        if (!newnotebook) {
             return res.status(404).json({ error: 'Notebook not found' });
         }
-        res.status(200).json(notebook);
+        res.status(200).json(newnotebook);
     } catch (err) {
         return res.status(500).json({ error: err.message });
     }
@@ -40,11 +40,11 @@ router.put('/:id', async (req, res) => {
     try {
         const {id} = req.params;
         const { title, description } = req.body;
-        const notebook = await Notebook.findByIdAndUpdate(id, { title, description }, { new: true });
-        if (!notebook) {
+        const newnotebook = await Notebook.findByIdAndUpdate(id, { title, description }, { new: true });
+        if (!newnotebook) {
             return res.status(404).json({ error: 'Notebook not found' });
         }
-        res.status(200).json(notebook);
+        res.status(200).json(newnotebook);
     } catch (err) {
         return res.status(500).json({ error: err.message });
     }
@@ -52,8 +52,8 @@ router.put('/:id', async (req, res) => {
 router.delete('/:id', async (req, res) => {
     try {
         const {id} = req.params;
-        const notebook = await Notebook.findByIdAndDelete(id);
-        if (!notebook) {
+        const newnotebook = await Notebook.findByIdAndDelete(id);
+        if (!newnotebook) {
             return res.status(404).json({ error: 'Notebook not found' });
         }
         res.status(200).json({ message: 'Notebook deleted successfully' });
