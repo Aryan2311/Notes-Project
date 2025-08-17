@@ -2,7 +2,7 @@ services:
   notes:
     build:
       context: .
-      dockerfile: Dockerfile.dev
+      target: Development
     image: notes-backend:latest
     container_name: notes-backend
     ports:

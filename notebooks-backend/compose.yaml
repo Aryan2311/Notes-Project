@@ -2,7 +2,7 @@ services:
   notebooks:
     build:
       context: .
-      dockerfile: Dockerfile.dev
+      target: Development
     image: notebooks-backend:latest
     container_name: notebooks-backend
     ports:
