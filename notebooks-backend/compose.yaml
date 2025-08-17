@@ -14,4 +14,29 @@ services:
           target : ./app/src
     environment:
       - PORT=80
-    command: npm run dev
+      - MONGO_URI=mongodb://${NOTEBOOKS_DB_USERNAME}:${NOTEBOOKS_DB_PASSWORD}@notebooks-db:27017/${NOTEBOOKS_DB_NAME}
+    networks:
+      - notebooks-network
+    depends_on:
+      - notebooks-db
+  notebooks-db:
+    image: mongodb/mongodb-community-server:7.0-ubuntu2204
+    container_name: notebooks-db
+    env_file:
+      - .env
+    ports:
+      - "27017:27017"
+    volumes:
+      - type: volume
+        source: notebooks_db_data
+        target: /data/db
+      - type: bind
+        source: ./db-config/mongo-init.js
+        target: /docker-entrypoint-initdb.d/mongo-init.js
+    networks:
+      - notebooks-network
+
+networks:
+  notebooks-network:
+volumes:
+  notebooks_db_data:
